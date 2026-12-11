@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checklist de Vistoria — Carro Seminovo</title>
+  <style>
+    :root {
+      --bg: #FFFFFF;
+      --ink: #1B2632;
+      --muted: #5A6572;
+      --sand: #FCFAF7;
+      --border: #D8D4CC;
+      --accent: #2C5E4F;
+      --accent-bg: #EEF4F1;
+      --danger: #8A2C2C;
+      --danger-bg: #FDF3F3;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+      padding: 24px 16px 64px;
+    }
+
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 16px;
+      margin-bottom: 24px;
+    }
+
+    h1 {
+      font-size: 1.65rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 14px;
+    }
+
+    .actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      background: var(--bg);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 6px 12px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: var(--sand);
+    }
+
+    section {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      margin-bottom: 18px;
+      overflow: hidden;
+    }
+
+    .section-header {
+      background: var(--sand);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+    }
+
+    .section-header h2 {
+      font-size: 1.05rem;
+      font-weight: 600;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    li {
+      border-bottom: 1px solid var(--border);
+    }
+
+    li:last-child {
+      border-bottom: none;
+    }
+
+    .item-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px 16px;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .item-label:hover {
+      background-color: var(--sand);
+    }
+
+    .item-label input[type="checkbox"] {
+      margin-top: 3px;
+      width: 17px;
+      height: 17px;
+      accent-color: var(--accent);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .item-content {
+      flex: 1;
+    }
+
+    .item-title {
+      font-size: 0.96rem;
+      font-weight: 500;
+      display: block;
+    }
+
+    .item-desc {
+      font-size: 0.84rem;
+      color: var(--muted);
+      display: block;
+      margin-top: 2px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      padding: 1px 6px;
+      border-radius: 3px;
+      margin-left: 6px;
+      vertical-align: middle;
+      background: var(--danger-bg);
+      color: var(--danger);
+      border: 1px solid #E4CACA;
+    }
+
+    .item-label input[type="checkbox"]:checked + .item-content .item-title {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    .item-label:has(input[type="checkbox"]:checked) {
+      background-color: var(--accent-bg);
+    }
+
+    @media print {
+      body {
+        padding: 0;
+      }
+      .actions {
+        display: none;
+      }
+      section {
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Checklist de Vistoria — Carro Seminovo</h1>
+      <p class="subtitle">Inspeção completa pré-compra (uso offline).</p>
+      <div class="actions">
+        <button type="button" onclick="window.print()">Imprimir / Salvar PDF</button>
+        <button type="button" onclick="document.querySelectorAll('input[type=checkbox]').forEach(cb => cb.checked = false)">Desmarcar Todos</button>
+      </div>
+    </header>
+
+    <main>
+      <section>
+        <div class="section-header">
+          <h2>1. Documentação, Histórico e Procedência</h2>
+        </div>
+        <ul>
+          <li>
+            <label class="item-label">
+              <input type="checkbox">
+              <div class="item-content">
+                <span class="item-title">Consulta de histórico pela placa (Extrato Veicular / Olho no Carro / Carcheck)</span>
+                <span class="item-desc">Verificar passagem por leilão, sinistro, roubo/furto, dívidas e restrições.</span>
+              </div>
+            </label>
+          </li>
+          <li>
+            <label class="item-label">
+              <input type="checkbox">
+              <div class="item-content">
+                <span class="item-title">Conferir no app Carteira Digital de Trânsito / CNH Brasil</span>
+                <span class="item-desc">Pedir para o dono abrir o app na hora: confirmar Renavam, se está no nome dele, multas e se há recall pendente (especialmente airbag).</span>
+              </div>
+            </label>
+          </li>
+          <li>
+            <label class="item-label">
+              <input type="checkbox">
+              <div class="item-content">
+                <span class="item-title">Laudo Cautelar aprovado <span class="badge">Crítico</span></span>
+                <span class="item-desc">Condicionar o fechamento do negócio à aprovação completa da estrutura, numerações e histórico.</span>
+              </div>
+            </label>
+          </li>
+          <li>
+            <label class="item-label">
+              <input type="checkbox">
+              <div class="item-content">
+                <span class="item-title">Perguntar diretamente ao vendedor sobre batidas, enchente ou sinistro</span>
+                <span class="item-desc">Questionar abertamente se já foi batido, pintado, recuperado ou de enchente e observar a reação/resistência à inspeção.</span>
+              </div>
+            </label>
+          </li>
+          <li>
+            <label class="item-label">
+              <input type="checkbox">
+              <div class="item-content">
+                <span class="item-title">Histórico de proprietários (Único dono?)</span>
+                <span class="item-desc">Conferir no histórico ou documento quantos donos o veículo já teve.</span>
+              </div>
+            </label>
+          </li>
+          <li>
+            <label class="item-label">
+              <input type="checkbox">
+              <div class="item-content">
+                <span class="item-title">Manual do proprietário, chave reserva e notas fiscais</span>
+                <span class="item-desc">Testar se a chave reserva funciona (botões e partida) e exigir comprovantes/notas das revisões (não confiar apenas no "boca a boca").</span>
+              </div>
+            </label>
+          </li>
+          <li>
+            <label class="item-label">
+              <input type="checkbox">
+              <div class="item-content">
+                <span class="item-title">Coerência da quilometragem (Físico + Scanner OBD2)</span>
+                <span class="item-desc">Cruzar KM do painel com datas do manual, desgaste de volante/pedais/bancos e leitura da KM real na central via scanner OBD2.</span>
+              </div>
+            </label>
+          </li>
+        </ul>
+      </section>
+
+      <section>
+        <div class="section-header">
+          <h2>2. Estrutura, Batidas, Capotamento e Repintura</h2>
+        </div>
+        <ul>
+          <li>
+            <label class="item-label">
+              <input type="checkbox">
+              <div class="item-content">
+                <span class="item-title">Marcação de chassi e número do motor</span>
+                <span class="item-desc">Conferir se batem exatamente com o documento (CRLV) e sem sinais de adulteração.</span>
+              </div>
+            </label>
+          </li>
+          <li>
+            <label class="item-label">
+              <input type="checkbox">
+              <div class="item-content">
+                <span class="item-title">Data de fabricação dos vidros, cintos, faróis e coxins</span>
+                <span class="item-desc">Vidros devem ter o mesmo ano (ou 1 ano antes) e logo da montadora; checar datas nas etiquetas dos cintos, faróis e calço/coxim do motor.</span>
+              </div>
+            </label>
+          </li>
+          <li>
+            <label class="item-label">
+              <input type="checkbox">
+              <div class="item-content">
+                <span class="item-title">Selos originais nos faróis, longarina, ventilador e coluna (teste da unha)</span>
+                <span class="item-desc">Verificar selos de fábrica nos faróis, longarina e atrás das capas plásticas da coluna/ventilador; passar a unha para garantir que não é selo falso soltando fácil.</span>
+              </div>
+            </label>
+          </li>
+          <li>
+            <label class="item-label">
+              <input type="checkbox">
+              <div class="item-content">
+                <span class="item-title">Bicos de longarina e mini-frente</span>
+                <span class="item-desc">Observar pontas das longarinas e suportes da mini-frente procurando amassados desamassados, trincas ou peças remoldadas.</span>
+              </div>
+            </label>
+          </li>
+          <li>
+            <label class="item-label">
+              <input type="checkbox">
+              <div class="item-content">
+                <span class="item-title">Bojo do porta-malas (fundo do estepe)</span>
+                <span class="item-desc">Levantar o carpete e verificar a lata do fundo do porta-malas; em batida traseira o bojo amassa e nunca volta liso como original.</span>
+              </div>
+            </label>
+          </li>
+          <li>
+            <label class="item-label">
+              <input type="checkbox">
+              <div class="item-content">
+                <span class="item-title">Colunas e teto (Sinais de capotamento / solda)</span>
+                <span class="item-desc">Passar a mão ao longo das colunas do teto sentindo se há ressaltos, ondulações ou marcas de solda/corte de troca de teto.</span>
+              </div>
+            </label>
+          </li>
+          <li>
+            <label class="item-label">
+              <input type="checkbox">
+              <div class="item-content">
+                <span class="item-title">Borrachas das portas e vidros</span>
+                <span class="item-desc">Puxar levemente as borrachas das portas: se saírem com muita facilidade ou tiverem névoa de tinta, houve troca ou repintura lateral.</span>
+              </div>
+            </label>
+          </li>
+          <li>
+            <label class="item-label">
+              <input type="checkbox">
+              <div class="item-content">
+                <span class="item-title">Exterior: arranhões, amassados e alinhamento das peças</span>
+                <span class="item-desc">Comparar os vãos dos dois lados entre capô, portas, para-lamas, lanternas e tampa do porta-malas.</span>
+              </div>
+            </label>
+          </li>
+          <li>
+            <label class="item-label">
+              <input type="checkbox">
+              <div class="item-content">
+                <span class="item-title">Marcas de chave nos parafusos e arruelas (capô, para-lama, portas e motor)</span>
+                <span class="item-desc">Verificar se os parafusos pintados de fábrica têm arranhados, tinta descascada ou arruelas fora da posição original.</span>
+              </div>
+            </label>
+          </li>
+        </ul>
+      </section>
+
+      <section>
+        <div class="section-header">
+          <h2>3. Motor, Câmbio e Cofre (Verificar com Motor Frio)</h2>
+        </div>
+        <ul>
+          <li>
+            <label class="item-label">
+              <input type="checkbox">
+              <div class="item-content">
+                <span class="item-title">Partida com o motor 100% frio</span>
+                <span class="item-desc">Pedir para não ligar o carro antes de chegar; observar dificuldade de partida, barulhos metálicos ou falhas.</span>
+              </div>
+            </label>
+          </li>
+          <li>
+            <label class="item-label">
+              <input type="checkbox">
+              <div class="item-content">
+                <span class="item-title">Correia dentada NÃO pode ser banhada a óleo <span class="badge">Crítico</span></span>
+                <span class="item-desc">Confirmar especificação do motor antes da compra (preferir corrente de comando ou correia seca).</span>
+              </div>
+            </label>
+          </li>
+          <li>
+            <label class="item-label">
+              <input type="checkbox">
+              <div class="item-content">
+                <span class="item-title">Câmbio automático convencional (NÃO CVT / NÃO automatizado) <span class="badge">Crítico</span></span>
+                <span class="item-desc">Confirmar modelo do câmbio (conversor de torque) e exigir comprovante de troca do fluido.</span>
+              </div>
+            </label>
+          </li>
+          <li>
+            <label class="item-label">
+              <input type="checkbox">
+              <div class="item-content">
+                <span class="item-title">Estado de limpeza do cofre (Suspeitar de motor recém-lavado/envernizado)</span>
+                <span class="item-desc">Motor com poeira natural revela vazamentos reais; motor lavado e envernizado demais pode estar escondendo vazamento de óleo.</span>
+              </div>
+            </label>
+          </li>
+          <li>
+            <label class="item-label">
+              <input type="checkbox">
+              <div class="item-content">
+                <span class="item-title">Vareta e tampa do óleo (Borra e cor "café com leite") <span class="badge">Crítico</span></span>
+                <span class="item-desc">Com motor desligado, checar nível e cor na vareta: aspecto de "café com leite" indica mistura de água no óleo; na tampa, checar crostas de borra.</span>
+              </div>
+            </label>
+          </li>
+          <li>
+            <label class="item-label">
+              <input type="checkbox">
+              <div class="item-content">
+                <span class="item-title">Teste da tampa do óleo com o motor ligado (Sopro / Sucção / Fumaça) <span class="badge">Crítico</span></span>
+                <span class="item-desc">Abrir a tampa de óleo com o motor ligado e pôr a mão em cima: não pode sair fumaça, não pode espirrar óleo e não pode ficar sugando/soprando a mão.</span>
+              </div>
+            </label>
+          </li>
+          <li>
+            <label class="item-label">
+              <input type="checkbox">
+              <div class="item-content">
+                <span class="item-title">Sistema de arrefecimento (Aditivo colorido, nunca água pura)</span>
+                <span class="item-desc">Conferir nível na marcação, reservatório limpo sem ferrugem e presença de aditivo (água pura oxida o motor); procurar crostas rosas nas mangueiras (vazamento).</span>
+              </div>
+            </label>
+          </li>
+          <li>
+            <label class="item-label">
+              <input type="checkbox">
+              <div class="item-content">
+                <span class="item-title">Vazamentos por cima e por baixo do motor e câmbio</span>
+                <span class="item-desc">Olhar por baixo do carro e ao redor das juntas procurando óleo fresco ou excesso de cola de silicone.</span>
+              </div>
+            </label>
+          </li>
+          <li>
+            <label class="item-label">
+              <input type="checkbox">
+              <div class="item-content">
+                <span class="item-title">Fumaça e resíduo no escapamento</span>
+                <span class="item-desc">Acelerar parado: sem fumaça azul ou branca densa; interior do cano seco (sem melado de óleo).</span>
+              </div>
+            </label>
+          </li>
+          <li>
+            <label class="item-label">
+              <input type="checkbox">
+              <div class="item-content">
+                <span class="item-title">Acionamento da ventoinha e temperatura estável</span>
+                <span class="item-desc">Deixar esquentar até a ventoinha armar e desarmar; ponteiro nunca deve passar do meio.</span>
+              </div>
+            </label>
+          </li>
+          <li>
+            <label class="item-label">
+              <input type="checkbox">
+              <div class="item-content">
+                <span class="item-title">Bateria (Data de fabricação e teste de tensão/amperagem)</span>
+                <span class="item-desc">Verificar data gravada na bateria, ausência de zinabre e medir carga com multímetro/amperímetro se possível.</span>
+              </div>
+            </label>
+          </li>
+        </ul>
+      </section>
+
+      <section>
+        <div class="section-header">
+          <h2>4. Pneus, Suspensão e Parte Inferior</h2>
+        </div>
+        <ul>
+          <li>
+            <label class="item-label">
+              <input type="checkbox">
+              <div class="item-content">
+                <span class="item-title">Estado dos pneus, TWI (alerta para pneu riscado/frisado) e ano (DOT)</span>
+                <span class="item-desc">Verificar o ressalto TWI dentro dos sulcos (se o sulco for fundo mas não existir TWI, o pneu foi frisado/riscado) e checar ano de fabricação (DOT).</span>
+              </div>
+            </label>
+          </li>
+          <li>
+            <label class="item-label">
+              <input type="checkbox">
+              <div class="item-content">
+                <span class="item-title">Estepe, macaco, chave de roda e triângulo</span>
+                <span class="item-desc">Conferir presença de todo o kit, estado/calibragem do estepe e ausência de água no compartimento.</span>
+              </div>
+            </label>
+          </li>
+          <li>
+            <label class="item-label">
+              <input type="checkbox">
+              <div class="item-content">
+                <span class="item-title">Ferrugem por baixo, caixa de direção e coifas</span>
+                <span class="item-desc">Olhar por baixo com lanterna: checar assoalho, escapamento, coifas e caixa de direção.</span>
+              </div>
+            </label>
+          </li>
+        </ul>
+      </section>
+
+      <section>
+        <div class="section-header">
+          <h2>5. Interior, Segurança, Elétrica e Sinais de Enchente</h2>
+        </div>
+        <ul>
+          <li>
+            <label class="item-label">
+              <input type="checkbox">
+              <div class="item-content">
+                <span class="item-title">Direção assistida, câmera de ré, controle de estabilidade e assistente de rampa</span>
+                <span class="item-desc">Confirmar funcionamento real de todos os recursos anunciados.</span>
+              </div>
+            </label>
+          </li>
+          <li>
+            <label class="item-label">
+              <input type="checkbox">
+              <div class="item-content">
+                <span class="item-title">Luzes do painel na meia-chave e chave do Airbag do carona <span class="badge">Crítico</span></span>
+                <span class="item-desc">Injeção, ABS, Airbag, Óleo e Bateria devem acender na meia-chave e apagar na partida; girar a chave lateral do airbag (ON/OFF) e confirmar se o painel muda o aviso.</span>
+              </div>
+            </label>
+          </li>
+          <li>
+            <label class="item-label">
+              <input type="checkbox">
+              <div class="item-content">
+                <span class="item-title">Caixa de fusíveis (Sinais de água ou oxidação)</span>
+                <span class="item-desc">Abrir a tampa da caixa de fusíveis e verificar se há umidade, marcas de água, zinabre ou fusíveis oxidados.</span>
+              </div>
+            </label>
+          </li>
+          <li>
+            <label class="item-label">
+              <input type="checkbox">
+              <div class="item-content">
+                <span class="item-title">Sinais de enchente (Coluna de direção, trilhos e cintos)</span>
+                <span class="item-desc">Olhar abaixo do painel na barra de ferro da coluna de direção e nos trilhos/parafusos dos bancos procurando ferrugem; puxar cintos até o fim procurando lama/mofo.</span>
+              </div>
+            </label>
+          </li>
+          <li>
+            <label class="item-label">
+              <input type="checkbox">
+              <div class="item-content">
+                <span class="item-title">Testar todos os botões, vidros, travas, retrovisores e tomadas</span>
+                <span class="item-desc">Testar faróis, setas, limpadores, multimídia, entradas USB/12V e iluminação interna.</span>
+              </div>
+            </label>
+          </li>
+          <li>
+            <label class="item-label">
+              <input type="checkbox">
+              <div class="item-content">
+                <span class="item-title">Ar-condicionado gelando rápido e sem mau cheiro</span>
+                <span class="item-desc">Testar no máximo; verificar ruídos no compressor e odor de mofo ou cigarro.</span>
+              </div>
+            </label>
+          </li>
+        </ul>
+      </section>
+
+      <section>
+        <div class="section-header">
+          <h2>6. Test Drive e Diagnóstico Eletrônico</h2>
+        </div>
+        <ul>
+          <li>
+            <label class="item-label">
+              <input type="checkbox">
+              <div class="item-content">
+                <span class="item-title">Engate estático das marchas com carro frio (P, R, N, D)</span>
+                <span class="item-desc">Logo após ligar frio, alternar entre P, R, N e D: o acoplamento deve ser leve, sem trancos fortes ou demora.</span>
+              </div>
+            </label>
+          </li>
+          <li>
+            <label class="item-label">
+              <input type="checkbox">
+              <div class="item-content">
+                <span class="item-title">Trocas de marcha em movimento (Test Drive)</span>
+                <span class="item-desc">Acelerar na rua e sentir se as passagens de marcha são suaves e sem patinação.</span>
+              </div>
+            </label>
+          </li>
+          <li>
+            <label class="item-label">
+              <input type="checkbox">
+              <div class="item-content">
+                <span class="item-title">Suspensão em rua irregular e lombadas</span>
+                <span class="item-desc">Andar com vidros abertos e som desligado ouvindo estalos, rangidos ou batidas secas.</span>
+              </div>
+            </label>
+          </li>
+          <li>
+            <label class="item-label">
+              <input type="checkbox">
+              <div class="item-content">
+                <span class="item-title">Alinhamento da direção e frenagem firme</span>
+                <span class="item-desc">Carro não deve puxar para os lados nem trepidar volante/pedal ao frear.</span>
+              </div>
+            </label>
+          </li>
+          <li>
+            <label class="item-label">
+              <input type="checkbox">
+              <div class="item-content">
+                <span class="item-title">Passar scanner OBD2 (Motor, sensores, KM real e módulo do câmbio)</span>
+                <span class="item-desc">Ler falhas ocultas na central eletrônica, chassi, odômetro real e diagnóstico do câmbio automático.</span>
+              </div>
+            </label>
+          </li>
+        </ul>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
